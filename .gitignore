@@ -1,0 +1,29 @@
+# Node
+node_modules/
+
+# Env/secrets
+.env
+*.env
+/kata/config/stream.key.enc
+
+# SQLite
+*.db
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+/kata/logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Misc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

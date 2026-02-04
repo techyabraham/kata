@@ -1,0 +1,24 @@
+[Unit]
+Description=Kata API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kata
+Group=kata
+WorkingDirectory=/kata-api
+EnvironmentFile=/kata-api/.env
+ExecStart=/usr/bin/node /kata-api/src/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/kata /kata-api
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

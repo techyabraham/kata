@@ -1,0 +1,25 @@
+[Unit]
+Description=Kata FFmpeg Stream
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kata
+Group=kata
+WorkingDirectory=/kata
+EnvironmentFile=/kata/config/kata-stream.env
+ExecStart=/kata/engine/run-ffmpeg.sh
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/kata
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

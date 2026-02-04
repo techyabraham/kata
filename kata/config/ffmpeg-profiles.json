@@ -1,0 +1,94 @@
+{
+  "profiles": {
+    "480p_low_cpu": {
+      "video": {
+        "codec": "libx264",
+        "preset": "ultrafast",
+        "bitrate": "1200k",
+        "maxrate": "1200k",
+        "bufsize": "2400k",
+        "fps": 30,
+        "scale": "854:480",
+        "pad": "854:480:0:0",
+        "pix_fmt": "yuv420p"
+      },
+      "audio": {
+        "codec": "aac",
+        "bitrate": "96k",
+        "sample_rate": 44100,
+        "channels": 2
+      },
+      "extra": ["-g", "60", "-keyint_min", "60", "-sc_threshold", "0"]
+    },
+    "720p_default": {
+      "video": {
+        "codec": "libx264",
+        "preset": "veryfast",
+        "bitrate": "3000k",
+        "maxrate": "3000k",
+        "bufsize": "6000k",
+        "fps": 30,
+        "scale": "1280:720",
+        "pad": "1280:720:(ow-iw)/2:(oh-ih)/2",
+        "pix_fmt": "yuv420p",
+        "profile": "high",
+        "level": "4.1"
+      },
+      "audio": {
+        "codec": "aac",
+        "bitrate": "128k",
+        "sample_rate": 44100,
+        "channels": 2
+      },
+      "extra": ["-g", "60", "-keyint_min", "60", "-sc_threshold", "0"]
+    },
+    "720p_ultra_stable": {
+      "video": {
+        "codec": "libx264",
+        "preset": "faster",
+        "bitrate": "2500k",
+        "maxrate": "2500k",
+        "bufsize": "5000k",
+        "fps": 30,
+        "scale": "1280:720",
+        "pad": "1280:720:(ow-iw)/2:(oh-ih)/2",
+        "pix_fmt": "yuv420p",
+        "profile": "high",
+        "level": "4.1"
+      },
+      "audio": {
+        "codec": "aac",
+        "bitrate": "128k",
+        "sample_rate": 44100,
+        "channels": 2
+      },
+      "extra": ["-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-x264-params", "nal-hrd=cbr"]
+    },
+    "1080p_standard": {
+      "video": {
+        "codec": "libx264",
+        "preset": "faster",
+        "bitrate": "6000k",
+        "maxrate": "6000k",
+        "bufsize": "12000k",
+        "fps": 30,
+        "scale": "1920:1080",
+        "pad": "1920:1080:(ow-iw)/2:(oh-ih)/2",
+        "pix_fmt": "yuv420p",
+        "profile": "high",
+        "level": "4.2"
+      },
+      "audio": {
+        "codec": "aac",
+        "bitrate": "160k",
+        "sample_rate": 44100,
+        "channels": 2
+      },
+      "extra": ["-g", "60", "-keyint_min", "60", "-sc_threshold", "0"]
+    },
+    "copy_mode": {
+      "mode": "copy",
+      "extra": []
+    }
+  }
+}
